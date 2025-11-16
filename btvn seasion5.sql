@@ -1,45 +1,26 @@
-create database btvn_ss5;
-use btvn_ss5;
-CREATE TABLE KhachHang (
-MaKH INT,
-HoTen VARCHAR(255),
-Email VARCHAR(255),
-SoDienThoai VARCHAR(15),
-NgayDangKy DATE
-);
+-- 1. TẠO VÀ SỬ DỤNG DATABASE
+CREATE DATABASE IF NOT EXISTS btvn_ss5;
+USE btvn_ss5;
 
+-- 2. BẢNG KHACHHANG
+DROP TABLE IF EXISTS KhachHang;
+CREATE TABLE KhachHang (
+    MaKH INT,
+    HoTen VARCHAR(255),
+    Email VARCHAR(255),
+    SoDienThoai VARCHAR(15),
+    NgayDangKy DATE
+);
 
 INSERT INTO KhachHang (MaKH, HoTen, Email, SoDienThoai, NgayDangKy) VALUES
 (1, 'Nguyễn Văn An', 'an.nguyen@email.com', '0901234567', '2023-10-25'),
 (2, 'Trần Thị Bình', 'binh.tran@email.com', '0912345678', '2023-10-26'),
-(3, 'Lê Minh Cường', 'cường.le@email.com', '0987654321', '2023-11-01');
+(3, 'Lê Minh Cường', 'cường.le@email.com', '0987654321', '2023-11-01'),
+(4, 'Phạm Thị Dung', 'dung.pham@email.com', '0934567890', '2023-11-02'),
+(5, 'Hoàng Văn Em', 'em.hoang@email.com', '0945678901', '2023-11-03');
 
-
-INSERT INTO KhachHang (MaKH, HoTen, Email, SoDienThoai, NgayDangKy)
-VALUES (4, 'Phạm Thị Dung', 'dung.pham@email.com', '0934567890', '2023-11-02');
-
-
-INSERT INTO KhachHang (MaKH, HoTen, Email, SoDienThoai, NgayDangKy)
-VALUES (5, 'Hoàng Văn Em', 'em.hoang@email.com', '0945678901', '2023-11-03');
-
-CREATE TABLE Sach (
-MaSach  VARCHAR (10),
- TenSach  VARCHAR ( 255 ),
- TacGia  VARCHAR ( 255 ),
-TheLoai  VARCHAR ( 100 ),
-GiaBan  INT
-);
-
-insert into Sach (MaSach, TenSach, TacGia, TheLoai, GiaBan) values
-( 'SGK01' ,  'Đắc Nhân Tâm' ,  'Dale Carnegie' ,  'Kỹ năng sống' ,  120000 ),
-
-( 'SVK02' ,  'Nhà Giả Kim' ,  'Paulo Coelho' ,  'Văn học' ,  89000 ),
-
-( 'STN03' ,  'Lược Sử Người' ,  'Yuval Noah Harari' ,  'Lịch sử' ,  150000 ),
-
-( 'SKD04' ,  'Tư Duy Nhanh và Lôi' ,  'Daniel Kahneman' ,  'Kinh doanh' ,  99000 );
-DROP TABLE Sach;
-
+-- 3. BẢNG SACH
+DROP TABLE IF EXISTS Sach;
 CREATE TABLE Sach (
     MaSach VARCHAR(10),
     TenSach VARCHAR(255),
@@ -47,14 +28,21 @@ CREATE TABLE Sach (
     TheLoai VARCHAR(100),
     GiaBan INT
 );
--- TẠO BẢNG DonHang
+
+INSERT INTO Sach (MaSach, TenSach, TacGia, TheLoai, GiaBan) VALUES
+('SGK01', 'Đắc Nhân Tâm', 'Dale Carnegie', 'Kỹ năng sống', 120000),
+('SVK02', 'Nhà Giả Kim', 'Paulo Coelho', 'Văn học', 89000),
+('STN03', 'Lược Sử Người', 'Yuval Noah Harari', 'Lịch sử', 150000),
+('SKD04', 'Tư Duy Nhanh và Chậm', 'Daniel Kahneman', 'Kinh doanh', 99000);
+
+-- 4. BẢNG DONHANG
+DROP TABLE IF EXISTS DonHang;
 CREATE TABLE DonHang (
     MaDonHang INT,
     NgayDatHang DATE,
     TongGiaTri INT,
     ThanhPhoGiaoHang VARCHAR(100)
 );
-
 
 INSERT INTO DonHang (MaDonHang, NgayDatHang, TongGiaTri, ThanhPhoGiaoHang) VALUES
 (101, '2023-10-15', 1500000, 'Hà Nội'),
@@ -63,22 +51,13 @@ INSERT INTO DonHang (MaDonHang, NgayDatHang, TongGiaTri, ThanhPhoGiaoHang) VALUE
 (104, '2023-10-22', 750000, 'Hà Nội'),
 (105, '2023-10-25', 3100000, 'TP. Hồ Chí Minh');
 
-SELECT *
-FROM DonHang
-WHERE TongGiaTri > 1000000;
+SELECT * FROM DonHang WHERE TongGiaTri > 1000000;
+SELECT * FROM DonHang WHERE ThanhPhoGiaoHang = 'TP. Hồ Chí Minh';
+SELECT * FROM DonHang ORDER BY TongGiaTri DESC;
+SELECT DISTINCT ThanhPhoGiaoHang FROM DonHang;
 
-SELECT *
-FROM DonHang
-WHERE ThanhPhoGiaoHang = 'TP. Hồ Chí Minh';
-
-SELECT *
-FROM DonHang
-ORDER BY TongGiaTri DESC;
-
-SELECT DISTINCT ThanhPhoGiaoHang
-FROM DonHang;
-
-
+-- 5. BẢNG NHANVIEN
+DROP TABLE IF EXISTS NhanVien;
 CREATE TABLE NhanVien (
     MaNV VARCHAR(10),
     HoTen VARCHAR(255),
@@ -87,7 +66,6 @@ CREATE TABLE NhanVien (
     NamSinh INT
 );
 
-
 INSERT INTO NhanVien (MaNV, HoTen, PhongBan, ChucVu, NamSinh) VALUES
 ('NV01', 'Trần Văn Mạnh', 'Kinh doanh', 'Nhân viên', 1995),
 ('NV02', 'Lê Thị Hoa', 'Marketing', 'Trưởng phòng', 1990),
@@ -95,26 +73,13 @@ INSERT INTO NhanVien (MaNV, HoTen, PhongBan, ChucVu, NamSinh) VALUES
 ('NV04', 'Phạm Thị Lan', 'Nhân sự', 'Chuyên viên', 1992),
 ('NV05', 'Hoàng Minh Tuấn', 'Kỹ thuật', 'Trưởng nhóm', 1991);
 
-SELECT *
-FROM NhanVien
-WHERE PhongBan = 'Kinh doanh'
-  AND NamSinh < 1996;
+SELECT * FROM NhanVien WHERE PhongBan = 'Kinh doanh' AND NamSinh < 1996;
+SELECT * FROM NhanVien WHERE ChucVu = 'Trưởng phòng' OR ChucVu = 'Trưởng nhóm';
+SELECT * FROM NhanVien WHERE PhongBan != 'Kỹ thuật';
+SELECT * FROM NhanVien WHERE PhongBan = 'Marketing' AND ChucVu = 'Trưởng phòng';
 
-SELECT *
-FROM NhanVien
-WHERE ChucVu = 'Trưởng phòng'
-   OR ChucVu = 'Trưởng nhóm';
-
-SELECT *
-FROM NhanVien
-WHERE PhongBan != 'Kỹ thuật';
-
-SELECT *
-FROM NhanVien
-WHERE PhongBan = 'Marketing'
-  AND ChucVu = 'Trưởng phòng';
-
--- TẠO BẢNG
+-- 6. BẢNG KHACHHANGTHANTHIET
+DROP TABLE IF EXISTS KhachHangThanThiet;
 CREATE TABLE KhachHangThanThiet (
     MaKH INT,
     HoTen VARCHAR(255),
@@ -125,36 +90,30 @@ CREATE TABLE KhachHangThanThiet (
 );
 
 INSERT INTO KhachHangThanThiet (MaKH, HoTen, ThanhPho, TongChiTieu, SoDonHang, LanCuoiMuaHang) VALUES
-(1, 'Nguyễn Thị Mai',  'Hà Nội',           15000000, 12, '2023-10-28'),
-(2, 'Trần Văn Nam',    'TP. Hồ Chí Minh',  25000000, 20, '2023-10-15'),
-(3, 'Lê Minh Anh',     'Hà Nội',            3000000,  2, '2023-10-05'),
-(4, 'Phạm Hồng Nhung', 'Đà Nẵng',           8000000,  8, '2023-05-20'),
-(5, 'Hoàng Tuấn Kiệt', 'Hà Nội',           18000000, 15, '2023-09-30'),
-(6, 'Vũ Bích Phương',  'TP. Hồ Chí Minh',   4500000,  3, '2023-04-11');
+(1, 'Nguyễn Thị Mai', 'Hà Nội', 15000000, 12, '2023-10-28'),
+(2, 'Trần Văn Nam', 'TP. Hồ Chí Minh', 25000000, 20, '2023-10-15'),
+(3, 'Lê Minh Anh', 'Hà Nội', 3000000, 2, '2023-10-05'),
+(4, 'Phạm Hồng Nhung', 'Đà Nẵng', 8000000, 8, '2023-05-20'),
+(5, 'Hoàng Tuấn Kiệt', 'Hà Nội', 18000000, 15, '2023-09-30'),
+(6, 'Vũ Bích Phương', 'TP. Hồ Chí Minh', 4500000, 3, '2023-04-11');
 
-
-SELECT *
-FROM KhachHangThanThiet
-WHERE TongChiTieu > 10000000
-  AND SoDonHang >= 10
+SELECT * FROM KhachHangThanThiet
+WHERE TongChiTieu > 10000000 AND SoDonHang >= 10
 ORDER BY TongChiTieu DESC;
 
-SELECT *
-FROM KhachHangThanThiet
-WHERE ThanhPho = 'Hà Nội'
-  AND SoDonHang < 5
-  AND TongChiTieu > 2000000;
+SELECT * FROM KhachHangThanThiet
+WHERE ThanhPho = 'Hà Nội' AND SoDonHang < 5 AND TongChiTieu > 2000000;
 
-SELECT *
-FROM KhachHangThanThiet
+SELECT * FROM KhachHangThanThiet
 WHERE LanCuoiMuaHang < '2023-09-01';
 
+SET SQL_SAFE_UPDATES = 0;
 UPDATE KhachHangThanThiet
 SET ThanhPho = 'Khách hàng cũ'
 WHERE LanCuoiMuaHang < '2023-09-01';
 
-SET SQL_SAFE_UPDATES = 0;
-
+-- 7. BẢNG SANPHAM
+DROP TABLE IF EXISTS SanPham;
 CREATE TABLE SanPham (
     MaSP VARCHAR(10) PRIMARY KEY,
     TenSP VARCHAR(255),
@@ -165,7 +124,6 @@ CREATE TABLE SanPham (
     TrangThai VARCHAR(50)
 );
 
-
 INSERT INTO SanPham (MaSP, TenSP, DanhMuc, SoLuongTon, NhaCungCap, NgayNhapKho, TrangThai)
 VALUES
 ('DB001', 'Nồi chiên không dầu', 'Đồ bếp', 25, 'Sunhouse Group', '2023-03-15', 'Bán chạy'),
@@ -174,41 +132,23 @@ VALUES
 ('TT004', 'Bàn nén hơi nước', 'Thiết bị tiện ích', 30, 'Philips VN', '2023-08-10', 'Bán chạy'),
 ('DB005', 'Máy xay sinh tố', 'Đồ bếp', 8, 'Sunhouse Group', '2023-04-01', 'Tồn kho');
 
-
 UPDATE SanPham
 SET NhaCungCap = 'Tập đoàn Sunhouse'
-WHERE NhaCungCap = 'Sunhouse Group'
-  AND MaSP IS NOT NULL;
+WHERE NhaCungCap = 'Sunhouse Group';
 
-
-SELECT *
-FROM SanPham
-WHERE DanhMuc = 'Đồ bếp'
-  AND NgayNhapKho < '2023-05-01';
-
+SELECT * FROM SanPham
+WHERE DanhMuc = 'Đồ bếp' AND NgayNhapKho < '2023-05-01';
 
 UPDATE SanPham
 SET TrangThai = 'Xả hàng tồn kho'
-WHERE DanhMuc = 'Đồ bếp'
-  AND NgayNhapKho < '2023-05-01'
-  AND MaSP IS NOT NULL;
+WHERE DanhMuc = 'Đồ bếp' AND NgayNhapKho < '2023-05-01';
 
-
-SELECT *
-FROM SanPham
-WHERE TrangThai = 'Xả hàng tồn kho'
-   OR SoLuongTon < 10
+SELECT * FROM SanPham
+WHERE TrangThai = 'Xả hàng tồn kho' OR SoLuongTon < 10
 ORDER BY SoLuongTon ASC;
 
-SELECT customer_id AS 'Mã khách hàng', 
-       amount AS 'Số tiền', 
-       payment_date AS 'Ngày thanh toán'
-FROM payment
-WHERE payment_date > '2005-08-01'
-  AND amount > 9.00
-ORDER BY amount DESC;
-
-
+-- 8. BẢNG THANHTOAN
+DROP TABLE IF EXISTS ThanhToan;
 CREATE TABLE ThanhToan (
     MaThanhToan INT PRIMARY KEY AUTO_INCREMENT,
     MaKhachHang INT,
@@ -217,7 +157,6 @@ CREATE TABLE ThanhToan (
     NgayThanhToan DATE
 );
 
--- 2. Chèn dữ liệu mẫu
 INSERT INTO ThanhToan (MaKhachHang, MaNhanVien, SoTien, NgayThanhToan) VALUES
 (1, 1, 15.00, '2005-08-02'),
 (2, 2, 5.00, '2005-08-03'),
@@ -228,13 +167,11 @@ INSERT INTO ThanhToan (MaKhachHang, MaNhanVien, SoTien, NgayThanhToan) VALUES
 (7, 2, 8.00, '2005-08-18'),
 (8, 1, 25.00, '2005-08-20');
 
-
 SELECT MaKhachHang AS 'Mã khách hàng', SoTien AS 'Số tiền', NgayThanhToan AS 'Ngày thanh toán'
 FROM ThanhToan
 WHERE NgayThanhToan > '2005-08-01'
   AND SoTien > 9.00
 ORDER BY SoTien DESC;
-
 
 SELECT MaThanhToan AS 'Mã giao dịch', 
        MaKhachHang AS 'Mã khách hàng', 
@@ -245,7 +182,8 @@ WHERE SoTien = 0.00
    OR ((MaNhanVien = 1 OR MaNhanVien = 3) AND SoTien > 10.00)
 ORDER BY MaKhachHang ASC;
 
-
+-- 9. BẢNG ANNAHILL
+DROP TABLE IF EXISTS ANNAHILL;
 CREATE TABLE ANNAHILL (
     customer_id INT PRIMARY KEY AUTO_INCREMENT,
     store_id INT,
@@ -267,7 +205,6 @@ INSERT INTO ANNAHILL (store_id, first_name, last_name, email, address_id) VALUES
 (1, 'EMILY', 'CLARK', 'EMILY.CLARK@sakilacustomer.org', 6),
 (1, 'MARK', 'JOHNSON', 'MARK.JOHNSON@sakilacustomer.org', 7);
 
-
 SET @ho = 'ANNA';
 SET @ten = 'HILL';
 SET @emailMoi = CONCAT(@ho, '.', @ten, '@sakilacustomer.org');
@@ -275,27 +212,25 @@ SET @emailMoi = CONCAT(@ho, '.', @ten, '@sakilacustomer.org');
 INSERT INTO ANNAHILL (store_id, first_name, last_name, email, address_id, active, create_date, last_update)
 VALUES (2, @ho, @ten, @emailMoi, 5, 1, NOW(), NOW());
 
--- Kiểm tra
 SELECT * FROM ANNAHILL WHERE email = @emailMoi;
-
 
 UPDATE ANNAHILL
 SET email = REPLACE(email, '@sakilacustomer.org', '@sakilacustomer.com'),
     last_update = NOW()
 WHERE first_name = 'JENNIFER';
 
--- Kiểm tra
 SELECT customer_id, first_name, email FROM ANNAHILL WHERE first_name = 'JENNIFER';
 
-
+-- (Lưu ý: Không có customer_id = 25 nên lệnh này sẽ không ảnh hưởng gì)
 UPDATE ANNAHILL
 SET active = 0,
     last_update = NOW()
 WHERE customer_id = 25;
 
-
 SELECT customer_id, first_name, last_name, active FROM ANNAHILL WHERE customer_id = 25;
 
+-- 10. BẢNG PHIM
+DROP TABLE IF EXISTS Phim;
 CREATE TABLE Phim (
     film_id INT PRIMARY KEY AUTO_INCREMENT,
     title VARCHAR(255),
@@ -305,7 +240,6 @@ CREATE TABLE Phim (
     original_rental_rate DECIMAL(5,2),
     last_update DATETIME
 );
-
 
 INSERT INTO Phim (title, rating, length, rental_rate, last_update) VALUES
 ('Bộ phim A', 'PG', 120, 3.50, NOW()),
